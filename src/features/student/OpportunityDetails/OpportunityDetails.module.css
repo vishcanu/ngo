@@ -1,0 +1,271 @@
+.page {
+    animation: fadeIn 0.3s var(--ease-out);
+    position: relative;
+    padding-bottom: 92px;
+    background: var(--color-surface);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Banner */
+.banner {
+    height: 220px;
+    background: var(--gradient-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 40%);
+}
+
+.bannerEmoji {
+    font-size: 72px;
+    opacity: 0.2;
+    filter: blur(1px);
+}
+
+.bannerOverlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 100px;
+    background: linear-gradient(to top, var(--color-surface), transparent);
+}
+
+/* Back button on banner */
+.backBtn {
+    position: absolute;
+    top: var(--space-base);
+    left: var(--space-base);
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    background: rgba(0, 0, 0, 0.2);
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    z-index: 10;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: all var(--duration-fast) var(--ease-out);
+}
+
+.backBtn:active {
+    transform: scale(0.9);
+    background: rgba(0, 0, 0, 0.3);
+}
+
+/* Content */
+.content {
+    padding: 0 var(--space-lg);
+    margin-top: -48px;
+    position: relative;
+    z-index: 2;
+}
+
+/* NGO row */
+.ngoRow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+}
+
+.ngoInfo {
+    flex: 1;
+}
+
+.ngoName {
+    font-size: var(--font-size-base);
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.ngoLocation {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-tertiary);
+    margin-top: 2px;
+}
+
+/* Title */
+.title {
+    font-size: var(--font-size-3xl);
+    font-weight: 800;
+    color: var(--color-text);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin-bottom: var(--space-md);
+}
+
+/* Tags */
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: var(--space-xl);
+}
+
+/* Info grid */
+.infoGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-xl);
+}
+
+.infoCard {
+    background: var(--color-bg-elevated);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    border: 1px solid var(--color-border-light);
+}
+
+.infoIcon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(145deg, rgba(5, 150, 105, 0.1), rgba(13, 148, 136, 0.15));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+.infoLabel {
+    font-size: var(--font-size-2xs);
+    color: var(--color-text-tertiary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.infoValue {
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    color: var(--color-text);
+    margin-top: 2px;
+}
+
+/* Description */
+.descSection {
+    margin-bottom: var(--space-xl);
+}
+
+.descTitle {
+    font-size: var(--font-size-md);
+    font-weight: 800;
+    margin-bottom: var(--space-md);
+    letter-spacing: -0.01em;
+}
+
+.descText {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+    line-height: 1.75;
+}
+
+/* Spots progress */
+.spotsBar {
+    margin-bottom: var(--space-xl);
+    background: var(--color-bg-elevated);
+    border-radius: var(--radius-md);
+    padding: var(--space-base);
+    border: 1px solid var(--color-border-light);
+}
+
+.spotsLabel {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--font-size-xs);
+    color: var(--color-text-tertiary);
+    margin-bottom: var(--space-sm);
+    font-weight: 600;
+}
+
+.progressTrack {
+    height: 8px;
+    background: rgba(0, 0, 0, 0.04);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.progressFill {
+    height: 100%;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-full);
+    transition: width 0.6s var(--ease-out);
+    box-shadow: 0 0 12px rgba(5, 150, 105, 0.3);
+}
+
+/* Sticky Apply */
+.stickyApply {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    padding: var(--space-base) var(--space-lg);
+    padding-bottom: calc(var(--space-base) + env(safe-area-inset-bottom, 0));
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-top: 1px solid var(--color-border-light);
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.06);
+    z-index: 100;
+    display: flex;
+    gap: var(--space-base);
+    align-items: center;
+}
+
+.hoursLabel {
+    font-size: var(--font-size-2xs);
+    color: var(--color-text-tertiary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.hoursValue {
+    font-size: var(--font-size-xl);
+    font-weight: 800;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Applied state */
+.appliedBtn {
+    background: var(--color-success-bg) !important;
+    color: var(--color-success) !important;
+    font-weight: 700;
+    pointer-events: none;
+    box-shadow: none !important;
+    -webkit-text-fill-color: var(--color-success);
+}

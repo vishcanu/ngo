@@ -1,0 +1,221 @@
+.page {
+    animation: fadeSlideUp 0.4s var(--ease-out);
+    width: 100%;
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.filters {
+    display: flex;
+    gap: var(--space-sm);
+    padding: var(--space-md) var(--space-lg);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.filters::-webkit-scrollbar {
+    display: none;
+}
+
+.filterBtn {
+    padding: 6px 14px;
+    border-radius: var(--radius-full);
+    border: 1.5px solid var(--color-border-light);
+    background: var(--color-surface);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all var(--duration-fast) var(--ease-out);
+    font-family: inherit;
+}
+
+.filterBtnActive {
+    composes: filterBtn;
+    background: #0891b2;
+    color: white;
+    border-color: #0891b2;
+}
+
+.summary {
+    padding: 0 var(--space-lg) var(--space-md);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-tertiary);
+    font-weight: 500;
+}
+
+.list {
+    padding: 0 var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.card {
+    padding: var(--space-md);
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--color-border-light);
+}
+
+.cardTop {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(145deg, rgba(8, 145, 178, 0.1), rgba(6, 182, 212, 0.14));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.info {
+    flex: 1;
+    min-width: 0;
+}
+
+.studentName {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.oppTitle {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-tertiary);
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dateMeta {
+    font-size: var(--font-size-2xs);
+    color: var(--color-text-muted);
+    margin-top: 2px;
+}
+
+.badge {
+    font-size: var(--font-size-2xs);
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    flex-shrink: 0;
+}
+
+.badgePending {
+    composes: badge;
+    background: rgba(217, 119, 6, 0.1);
+    color: #d97706;
+}
+
+.badgeApproved {
+    composes: badge;
+    background: rgba(5, 150, 105, 0.1);
+    color: #059669;
+}
+
+.badgeCompleted {
+    composes: badge;
+    background: rgba(8, 145, 178, 0.1);
+    color: #0891b2;
+}
+
+.badgeRejected {
+    composes: badge;
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}
+
+.actions {
+    display: flex;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--color-border-light);
+}
+
+.approveBtn {
+    flex: 1;
+    padding: 8px 0;
+    border-radius: var(--radius-md);
+    border: none;
+    background: #059669;
+    color: white;
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: opacity var(--duration-fast) var(--ease-out);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.approveBtn:active {
+    opacity: 0.85;
+}
+
+.rejectBtn {
+    flex: 1;
+    padding: 8px 0;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--color-border-light);
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all var(--duration-fast) var(--ease-out);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.rejectBtn:active {
+    border-color: #ef4444;
+    color: #ef4444;
+}
+
+.completeBtn {
+    flex: 1;
+    padding: 8px 0;
+    border-radius: var(--radius-md);
+    border: none;
+    background: #0891b2;
+    color: white;
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.spacer {
+    height: var(--space-xl);
+}

@@ -1,0 +1,121 @@
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 600;
+    border-radius: var(--radius-full);
+    transition: all var(--duration-fast) var(--ease-out);
+    cursor: pointer;
+    border: none;
+    white-space: nowrap;
+    user-select: none;
+    -webkit-user-select: none;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: -0.01em;
+}
+
+.button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0);
+    transition: background var(--duration-fast) var(--ease-out);
+}
+
+.button:active {
+    transform: scale(0.97);
+}
+
+.button:active::after {
+    background: rgba(0, 0, 0, 0.06);
+}
+
+/* Sizes */
+.sm {
+    padding: 7px 16px;
+    font-size: var(--font-size-sm);
+    height: 34px;
+}
+
+.md {
+    padding: 10px 22px;
+    font-size: var(--font-size-base);
+    height: 42px;
+}
+
+.lg {
+    padding: 14px 28px;
+    font-size: var(--font-size-md);
+    height: 50px;
+}
+
+/* Variants */
+.primary {
+    background: var(--gradient-primary);
+    color: #ffffff;
+    box-shadow: var(--shadow-primary);
+}
+
+.primary:active {
+    box-shadow: 0 2px 8px rgba(5, 150, 105, 0.3);
+}
+
+.secondary {
+    background: var(--color-primary-bg-solid);
+    color: var(--color-primary);
+    box-shadow: var(--shadow-xs);
+}
+
+.secondary:active {
+    background: #d1fae5;
+}
+
+.outline {
+    background: transparent;
+    color: var(--color-primary);
+    border: 1.5px solid rgba(5, 150, 105, 0.3);
+    backdrop-filter: blur(8px);
+}
+
+.outline:active {
+    background: var(--color-primary-bg);
+}
+
+.ghost {
+    background: transparent;
+    color: var(--color-text-secondary);
+}
+
+.ghost:active {
+    background: rgba(0, 0, 0, 0.04);
+}
+
+/* Icon button */
+.icon {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--shadow-sm);
+}
+
+.icon:active {
+    background: var(--color-surface-hover);
+    box-shadow: var(--shadow-xs);
+}
+
+/* Full width */
+.fullWidth {
+    width: 100%;
+}
+
+.button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    filter: grayscale(0.3);
+}
