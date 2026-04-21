@@ -1,9 +1,11 @@
 import { School, ChevronRight, Settings, HelpCircle, LogOut, FileText } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { Header } from '../../../components/layout/Header/Header';
 import { currentStudent, myActivities } from '../../../utils/mockData';
 import styles from './ProfileScreen.module.css';
 
 export function ProfileScreen() {
+  const navigate = useNavigate();
   const completedHours = myActivities
     .filter((a) => a.status === 'completed')
     .reduce((sum, a) => sum + a.hours, 0);
@@ -88,7 +90,7 @@ export function ProfileScreen() {
             <span className={styles.menuLabel}>Help & Support</span>
             <ChevronRight size={18} className={styles.menuArrow} />
           </button>
-          <button className={styles.menuDanger}>
+          <button className={styles.menuDanger} onClick={() => navigate('/')}>
             <span className={styles.menuIcon}>
               <LogOut size={18} />
             </span>

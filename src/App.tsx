@@ -14,6 +14,8 @@ import Partners from './features/school/Partners/Partners';
 import NgoDashboard from './features/ngo/Dashboard/Dashboard';
 import Applications from './features/ngo/Applications/Applications';
 import NgoOpportunities from './features/ngo/Opportunities/Opportunities';
+import SchoolProfile from './features/school/Profile/Profile';
+import NgoProfile from './features/ngo/Profile/Profile';
 
 const studentTabs: NavTab[] = [
   { path: '/student', label: 'Home', icon: Home },
@@ -26,12 +28,14 @@ const schoolTabs: NavTab[] = [
   { path: '/school', label: 'Dashboard', icon: LayoutDashboard },
   { path: '/school/students', label: 'Students', icon: Users },
   { path: '/school/partners', label: 'Partners', icon: HandHeart },
+  { path: '/school/profile', label: 'Profile', icon: User },
 ];
 
 const ngoTabs: NavTab[] = [
   { path: '/ngo', label: 'Dashboard', icon: LayoutDashboard },
   { path: '/ngo/applications', label: 'Applications', icon: ClipboardList },
   { path: '/ngo/opportunities', label: 'Opportunities', icon: Briefcase },
+  { path: '/ngo/profile', label: 'Profile', icon: User },
 ];
 
 export default function App() {
@@ -55,6 +59,7 @@ export default function App() {
           <Route path="/school" element={<SchoolDashboard />} />
           <Route path="/school/students" element={<Students />} />
           <Route path="/school/partners" element={<Partners />} />
+          <Route path="/school/profile" element={<SchoolProfile />} />
         </Route>
 
         {/* NGO admin routes */}
@@ -62,6 +67,7 @@ export default function App() {
           <Route path="/ngo" element={<NgoDashboard />} />
           <Route path="/ngo/applications" element={<Applications />} />
           <Route path="/ngo/opportunities" element={<NgoOpportunities />} />
+          <Route path="/ngo/profile" element={<NgoProfile />} />
         </Route>
 
         {/* Catch-all */}

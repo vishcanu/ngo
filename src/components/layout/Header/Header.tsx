@@ -23,18 +23,21 @@ export function Header({ title, showBack = false, showActions = true }: HeaderPr
   }
 
   return (
-    <header className={styles.header}>
-      <span className={styles.title}>{title}</span>
-      {showActions && (
-        <div className={styles.actions}>
-          <button className={styles.iconBtn}>
-            <Search size={18} />
-          </button>
-          <button className={styles.iconBtn}>
-            <Bell size={18} />
-          </button>
-        </div>
-      )}
-    </header>
+    <>
+      <header className={styles.header}>
+        <span className={styles.title}>{title}</span>
+        {showActions && (
+          <div className={styles.actions}>
+            <button className={styles.iconBtn}>
+              <Search size={18} />
+            </button>
+            <button className={styles.iconBtn}>
+              <Bell size={18} />
+            </button>
+          </div>
+        )}
+      </header>
+      <div className={styles.headerSpacer} />
+    </>
   );
 }
